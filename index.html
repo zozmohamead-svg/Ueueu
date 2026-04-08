@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>حجز دروس اللغة العربية</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #2c3e50; text-align: center; border-bottom: 2px solid #27ae60; padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #27ae60; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background-color: #219150; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>حجز مادة اللغة العربية</h2>
+    <form id="reservationForm">
+        <div class="form-group">
+            <label>الاسم بالكامل:</label>
+            <input type="text" id="studentName" required placeholder="أدخل اسمك الثلاثي">
+        </div>
+        <div class="form-group">
+            <label>رقم التليفون:</label>
+            <input type="tel" id="studentPhone" required placeholder="01xxxxxxxxx">
+        </div>
+        <div class="form-group">
+            <label>السنة الدراسية:</label>
+            <select id="studentYear" required>
+                <option value="">اختر سنتك الدراسية</option>
+                <option value="أولى ثانوي">الصف الأول الثانوي</option>
+                <option value="تانية ثانوي">الصف الثاني الثانوي</option>
+                <option value="تالتة ثانوي">الصف الثالث الثانوي</option>
+            </select>
+        </div>
+        <button type="submit">تأكيد الحجز</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('reservationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const studentData = {
+            name: document.getElementById('studentName').value,
+            phone: document.getElementById('studentPhone').value,
+            year: document.getElementById('studentYear').value,
+            date: new Date().toLocaleString('ar-EG')
+        };
+
+        // تخزين البيانات مؤقتاً في المتصفح
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+        students.push(studentData);
+        localStorage.setItem('students', JSON.stringify(students));
+
+        alert('تم حجزك بنجاح يا بطل!');
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
